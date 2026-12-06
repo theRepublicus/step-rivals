@@ -8,4 +8,4 @@
 
 **Fails on:** a script syntax error, page errors, sideways scrolling, tap targets under 44px (normal text size), overlapping garden numbers, overlapping toy buttons, or Bao not reacting to a thrown ball within 4 s.
 
-Note: the live app is the Claude artifact. The repo's `index.html` is the older GitHub Pages build.
+Note: the live app is the Claude artifact. `index.html` is a backup of it (artifact version 1796555694-7360, 6 Dec 2026).
