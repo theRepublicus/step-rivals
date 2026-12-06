@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__claude-artifacts__edit_version|mcp__claude-artifacts__publish_version|mcp__claude-artifacts__publish_files",
+        "hooks": [{ "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/check/hook.sh" }]
+      }
+    ]
+  }
+}
