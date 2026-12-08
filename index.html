@@ -351,6 +351,13 @@ input:focus{outline:2px solid var(--or);outline-offset:0;border-color:transparen
  .rings{gap:6px}
  main{padding-left:10px;padding-right:10px}.card{padding:12px}
 }
+/* sad moods */
+.pet .tear{transform-box:fill-box;transform-origin:center;animation:tear 1.6s ease-in infinite}
+@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.pet .rain{animation:rainf .8s linear infinite}@keyframes rainf{from{transform:translateY(-4px);opacity:1}to{transform:translateY(8px);opacity:0}}
+.pet.m-sad .bd{filter:saturate(.8)}.pet.m-upset .bd{filter:saturate(.6)}.pet.m-crying .bd{filter:saturate(.45) brightness(.97)}.pet.m-heartbroken .bd{filter:saturate(.3) brightness(.94)}
+.pet.m-sad .bd[class="bd"],.pet.m-upset .bd[class="bd"]{animation:droop 4s ease-in-out infinite}@keyframes droop{50%{transform:scaleY(.95) translateY(3px)}}
+.pet.m-crying .bd[class="bd"],.pet.m-heartbroken .bd[class="bd"]{animation:sob .9s ease-in-out infinite}@keyframes sob{25%{transform:translateY(2px) scaleY(.96)}50%{transform:none}75%{transform:translateY(2px) scaleY(.96)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:2s!important}}
 </style></head>
 <body>
@@ -406,7 +413,7 @@ const ZH={
 'This week':'本周','Last week':'上周','this week':'本周','last week':'上周','that week':'那一周','Previous week':'上一周','Next week':'下一周','Goal days':'走够天数','Goal {n}':'目标 {n}','Consistency':'坚持情况','% of daily goal':'每日目标完成度','Goal met':'走够了','Submitted':'已提交','Not submitted':'未提交','{a} is more consistent {p}':'{a}{p}更稳定','Level on goal days {p}':'{p}走够天数持平','{n} d':'{n} 天','Streaks count days in a row, up to today.':'连续天数计算到今天。','Daily goals':'每日目标','Your daily goal':'你的每日目标',"Grandma's daily goal":'奶奶的每日目标','Save settings':'保存设置','Settings saved':'设置已保存',
 'Updates':'记录','Family link':'家庭链接','Copy link':'复制链接','Anyone with this link can see and log steps. Share it only with Grandma.':'拿到此链接的人都能查看和记录步数，请只分享给奶奶。','Tap a cell to edit.':'点按格子可修改。','Day':'日期','Not in':'未提交',
 'Feed me your steps! 👟':'今天的步数给我吧！👟','You hit your goal! So proud 💛':'你今天走够啦！我好骄傲 💛','Thanks for the steps! Yum 😋':'谢谢你的步数！好好吃 😋','{a} walked {n} steps today!':'{a}今天走了 {n} 步！','{n} days in a row together! 🔥':'我们连续一起 {n} 天啦！🔥','{n} more goal days together for a hat 🎩':'再一起走够 {n} 天就有新帽子 🎩','{n} more points and I grow!':'再 {n} 分我就长大啦！','Hehe, that tickles!':'嘿嘿，好痒！',"Let's go for a walk!":'我们去散步吧！','Purrr… I love you 💛':'呼噜噜…最喜欢你了 💛','Whoa, so dizzy! 😵':'哎呀，转晕了！😵','Good morning':'早上好','Good afternoon':'下午好','Good evening':'晚上好','Tap me or give me a stroke!':'点点我，摸摸我吧！',
-'Tap me to play!':'点我一起玩！','Teamwork bonus! +{n} XP today 🤝':'今天一起传了！奖励 +{n} 分 🤝','When {a} sends too, I get +{n} bonus XP!':'{a}也传的话，我们再得 +{n} 分！','Send yours too for +{n} teamwork XP!':'你也传一下，我们就再得 +{n} 分！','Next: Lv {n} {u}':'下一个：{n} 级解锁{u}','Level {n}! New: {u}':'升到 {n} 级！解锁：{u}','Level {n}!':'升到 {n} 级！','Play points today {n}/{m}':'今天玩耍积分 {n}/{m}','Tap a toy to throw it!':'点一下玩具就能扔给我！','Garden':'花园','Bare':'光秃秃','Sprouting':'发芽了','Growing':'长起来了','Blooming':'开花啦','In full bloom':'满园花开','{h} goals hit in 2 weeks':'两周走够 {h} 次','Excited':'兴奋','Munching':'吃得香','Dizzy':'晕乎乎','Loved':'被宠爱','Bao':'小包','Hit {n} more goals to unlock':'再走够 {n} 次就能解锁',
+'Tap me to play!':'点我一起玩！','Sad':'难过','Upset':'很伤心','Crying':'哭了','Heartbroken':'心碎了',"Why haven't you gone for a walk, {a}? You're making me sad 😢":'{a}，你怎么没去走路呀？小包好难过 😢',"Two days with no steps… I'm really upset 😞":'两天没有步数了…小包很伤心 😞','{n} days! Please come back, I keep crying 😭':'已经 {n} 天了！快回来吧，小包一直在哭 😭','{n} days… my heart is breaking 💔 One screenshot fixes it':'{n} 天了…小包的心都碎了 💔 传一张截图就好','{a} missed yesterday… can you nudge them?':'{a}昨天没传步数…提醒一下吧？',"{a} hasn't sent steps for {n} days… can you nudge them?":'{a}已经 {n} 天没传步数了…提醒一下吧？','{a} missed yesterday':'{a}昨天没传步数','{a}: no steps for {n} days':'{a}已经 {n} 天没传步数','Teamwork bonus! +{n} XP today 🤝':'今天一起传了！奖励 +{n} 分 🤝','When {a} sends too, I get +{n} bonus XP!':'{a}也传的话，我们再得 +{n} 分！','Send yours too for +{n} teamwork XP!':'你也传一下，我们就再得 +{n} 分！','Next: Lv {n} {u}':'下一个：{n} 级解锁{u}','Level {n}! New: {u}':'升到 {n} 级！解锁：{u}','Level {n}!':'升到 {n} 级！','Play points today {n}/{m}':'今天玩耍积分 {n}/{m}','Tap a toy to throw it!':'点一下玩具就能扔给我！','Garden':'花园','Bare':'光秃秃','Sprouting':'发芽了','Growing':'长起来了','Blooming':'开花啦','In full bloom':'满园花开','{h} goals hit in 2 weeks':'两周走够 {h} 次','Excited':'兴奋','Munching':'吃得香','Dizzy':'晕乎乎','Loved':'被宠爱','Bao':'小包','Hit {n} more goals to unlock':'再走够 {n} 次就能解锁',
 'leadMe':'本周我领先 {n} 步，快来追我！','leadYou':'本周你领先我 {n} 步，我要追上你了！','leadTie':'本周我们打成平手！'
 };
 const EN={
@@ -549,11 +556,12 @@ function petSvg(p){
  const eyes=(m==='glow'||m==='love')?`<path d="M72 ${Y}q8-11 16 0M112 ${Y}q8-11 16 0" stroke="#242428" stroke-width="5" fill="none" stroke-linecap="round"/>`
   :m==='sleepy'?`<path d="M72 ${Y+1}q8 7 16 0M112 ${Y+1}q8 7 16 0" stroke="#242428" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
   :m==='dizzy'?`<path d="M73 ${Y-7}l14 14M87 ${Y-7}l-14 14M113 ${Y-7}l14 14M127 ${Y-7}l-14 14" stroke="#242428" stroke-width="4.5" stroke-linecap="round"/>`
+  :(m==='crying'||m==='heartbroken')?`<path d="M71 ${Y+3}q9-9 18 0M111 ${Y+3}q9-9 18 0" stroke="#242428" stroke-width="5" fill="none" stroke-linecap="round"/>`
   :m==='wow'?`<circle cx="80" cy="${Y}" r="10.5" fill="#242428"/><circle cx="120" cy="${Y}" r="10.5" fill="#242428"/><circle cx="83.5" cy="${Y-4}" r="3.8" fill="#fff"/><circle cx="123.5" cy="${Y-4}" r="3.8" fill="#fff"/>`
   :`<circle cx="80" cy="${Y}" r="7.5" fill="#242428"/><circle cx="120" cy="${Y}" r="7.5" fill="#242428"/><circle cx="82.5" cy="${Y-3}" r="2.6" fill="#fff"/><circle cx="122.5" cy="${Y-3}" r="2.6" fill="#fff"/>`;
- const mouth=m==='eat'?`<ellipse class="chomp" cx="100" cy="122" rx="13" ry="10" fill="#242428"/>`:m==='wow'?`<ellipse cx="100" cy="124" rx="7" ry="9" fill="#242428"/>`:m==='sleepy'?`<path d="M93 121h14" stroke="#242428" stroke-width="4" stroke-linecap="round"/>`:m==='dizzy'?`<path d="M84 121q4-5 8 0t8 0t8 0t8 0" stroke="#242428" stroke-width="4" fill="none" stroke-linecap="round"/>`:m==='glow'?`<path d="M84 116q16 20 32 0z" fill="#242428"/><path d="M92 124q8 6 16 0" fill="#ff6b81"/>`:(m==='happy'||m==='love')?`<path d="M88 117q12 11 24 0" stroke="#242428" stroke-width="4.5" fill="none" stroke-linecap="round"/>`:`<ellipse cx="100" cy="122" rx="9" ry="8" fill="#242428"/><ellipse cx="100" cy="126" rx="5" ry="3" fill="#ff6b81"/>`;
+ const mouth=SADF[m]?SADF[m](Y):m==='eat'?`<ellipse class="chomp" cx="100" cy="122" rx="13" ry="10" fill="#242428"/>`:m==='wow'?`<ellipse cx="100" cy="124" rx="7" ry="9" fill="#242428"/>`:m==='sleepy'?`<path d="M93 121h14" stroke="#242428" stroke-width="4" stroke-linecap="round"/>`:m==='dizzy'?`<path d="M84 121q4-5 8 0t8 0t8 0t8 0" stroke="#242428" stroke-width="4" fill="none" stroke-linecap="round"/>`:m==='glow'?`<path d="M84 116q16 20 32 0z" fill="#242428"/><path d="M92 124q8 6 16 0" fill="#ff6b81"/>`:(m==='happy'||m==='love')?`<path d="M88 117q12 11 24 0" stroke="#242428" stroke-width="4.5" fill="none" stroke-linecap="round"/>`:`<ellipse cx="100" cy="122" rx="9" ry="8" fill="#242428"/><ellipse cx="100" cy="126" rx="5" ry="3" fill="#ff6b81"/>`;
  const top=['','',`<path d="M100 46c-2-14 6-22 16-22-2 12-8 18-16 22z" fill="#3fb950"/>`,`<path d="M100 46c-2-14 6-22 16-22-2 12-8 18-16 22zM100 46c2-14-6-22-16-22 2 12 8 18 16 22z" fill="#3fb950"/>`,`<path d="M100 48v-14" stroke="#3fb950" stroke-width="4"/><g fill="#ff6b81"><circle cx="100" cy="24" r="7"/><circle cx="91" cy="30" r="7"/><circle cx="109" cy="30" r="7"/></g><circle cx="100" cy="29" r="5" fill="#ffd35c"/>`,`<path d="M74 48l8-24 10 14 8-20 8 20 10-14 8 24z" fill="#ffd35c" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/>`][p.stage];
- const fx=m==='sleepy'?`<text class="zz" x="150" y="54">z</text><text class="zz" x="166" y="34" style="font-size:16px;animation-delay:-1s">z</text>`:m==='dizzy'?`<g style="transform-origin:100px 36px;animation:spin 1.2s linear infinite" fill="#ffd35c"><circle cx="68" cy="36" r="6"/><circle cx="132" cy="36" r="6"/><circle cx="100" cy="22" r="5"/></g>`:m==='love'?`<g class="spark" fill="#ff6b81"><path d="M36 60c-6-6-14 0-8 7l8 8 8-8c6-7-2-13-8-7z"/><path d="M164 72c-5-5-12 0-7 6l7 7 7-7c5-6-2-11-7-6z"/></g>`:m==='glow'?`<g class="spark" fill="#ffd35c"><path d="M30 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M168 90l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>`:m==='hungry'?`<g class="spark"><circle cx="160" cy="52" r="14" fill="var(--card)" stroke="var(--ln)" stroke-width="2"/><path d="M153 52h14M160 45v14" stroke="#3fb950" stroke-width="0"/><text x="160" y="58" text-anchor="middle" style="font-size:16px">👟</text></g>`:'';
+ const fx=(m==='crying'||m==='heartbroken')?RAINC+(m==='heartbroken'?BHEART:''):m==='sleepy'?`<text class="zz" x="150" y="54">z</text><text class="zz" x="166" y="34" style="font-size:16px;animation-delay:-1s">z</text>`:m==='dizzy'?`<g style="transform-origin:100px 36px;animation:spin 1.2s linear infinite" fill="#ffd35c"><circle cx="68" cy="36" r="6"/><circle cx="132" cy="36" r="6"/><circle cx="100" cy="22" r="5"/></g>`:m==='love'?`<g class="spark" fill="#ff6b81"><path d="M36 60c-6-6-14 0-8 7l8 8 8-8c6-7-2-13-8-7z"/><path d="M164 72c-5-5-12 0-7 6l7 7 7-7c5-6-2-11-7-6z"/></g>`:m==='glow'?`<g class="spark" fill="#ffd35c"><path d="M30 60l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M168 90l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>`:m==='hungry'?`<g class="spark"><circle cx="160" cy="52" r="14" fill="var(--card)" stroke="var(--ln)" stroke-width="2"/><path d="M153 52h14M160 45v14" stroke="#3fb950" stroke-width="0"/><text x="160" y="58" text-anchor="middle" style="font-size:16px">👟</text></g>`:'';
  return`<svg viewBox="0 0 200 200" class="pet m-${m}"><ellipse cx="100" cy="185" rx="${52*s}" ry="8" fill="rgba(0,0,0,.12)"/><g class="bd"><g style="transform-origin:100px 182px;transform:scale(${s})">${back}<ellipse cx="76" cy="176" rx="17" ry="9" fill="${c}" style="filter:brightness(.85)"/><ellipse cx="124" cy="176" rx="17" ry="9" fill="${c}" style="filter:brightness(.85)"/><path d="M100 46c46 0 66 40 66 78 0 36-26 58-66 58s-66-22-66-58c0-38 20-78 66-78z" fill="${c}" /><ellipse cx="100" cy="142" rx="38" ry="27" fill="#fff" opacity=".35"/>${front}${top}<g class="eyes">${eyes}</g><g class="love"><path d="M72 ${Y}q8-11 16 0M112 ${Y}q8-11 16 0" stroke="#242428" stroke-width="5" fill="none" stroke-linecap="round"/></g><circle cx="64" cy="116" r="9" fill="#ff6b81" opacity=".45"/><circle cx="136" cy="116" r="9" fill="#ff6b81" opacity=".45"/>${mouth}${hat}</g></g>${fx}</svg>`;
 }
 function ring(k){
@@ -563,7 +571,25 @@ function ring(k){
 const FLOWER=(k,s)=>s==='hit'?`<svg viewBox="0 0 40 48" class="flw ${k}"><path d="M20 46V24" stroke="#3fb950" stroke-width="3"/><path d="M20 36c-6-1-9-5-9-9 5 0 8 3 9 9z" fill="#3fb950"/><g class="pt"><circle cx="20" cy="9" r="7"/><circle cx="29" cy="16" r="7"/><circle cx="11" cy="16" r="7"/><circle cx="25" cy="25" r="7"/><circle cx="15" cy="25" r="7"/></g><circle cx="20" cy="18" r="5" fill="#ffd35c"/></svg>`
  :s==='sub'?`<svg viewBox="0 0 40 48" class="flw"><path d="M20 46V30" stroke="#3fb950" stroke-width="3"/><path d="M20 32c-7 0-10-5-10-10 6 0 10 4 10 10zM20 32c7 0 10-5 10-10-6 0-10 4-10 10z" fill="#3fb950"/></svg>`
  :s==='no'?`<svg viewBox="0 0 40 48" class="flw"><circle cx="20" cy="36" r="7" fill="none" stroke="#b8b8c0" stroke-width="2.5" stroke-dasharray="3 3"/></svg>`:`<svg viewBox="0 0 40 48" class="flw"></svg>`;
-const MOOD={glow:'Over the moon',happy:'Happy',hungry:'Hungry'};
+const MOOD={glow:'Over the moon',happy:'Happy',hungry:'Hungry',sad:'Sad',upset:'Upset',crying:'Crying',heartbroken:'Heartbroken'};
+/* missed days: sadness grows each day nobody uploads, and clears the moment they do */
+function missN(w){const ld=lastDate(w);if(!ld)return 0;return Math.max(0,dayDiff(ld,today())-1)}
+function sadInfo(){const me=viewer()||'a',o=me==='a'?'b':'a',a=missN(me),b=missN(o),w=a>0&&a>=b?me:b>0?o:null;return{w,n:w?missN(w):0,self:w===me}}
+const SADM=n=>n>=5?'heartbroken':n>=3?'crying':n===2?'upset':n===1?'sad':null;
+function sadLine(s){
+ if(!s.w)return null;const n=s.n,a=nameOf(s.w);
+ if(!s.self)return t(n===1?'{a} missed yesterday… can you nudge them?':'{a} hasn\'t sent steps for {n} days… can you nudge them?',{a,n});
+ return n>=5?t('{n} days… my heart is breaking 💔 One screenshot fixes it',{n}):n>=3?t('{n} days! Please come back, I keep crying 😭',{n}):n===2?t('Two days with no steps… I\'m really upset 😞'):t("Why haven't you gone for a walk, {a}? You're making me sad 😢",{a});
+}
+const BROW=(Y,k)=>`<path d="M68 ${Y-13+k}L88 ${Y-19-k}M132 ${Y-13+k}L112 ${Y-19-k}" stroke="#242428" stroke-width="4.5" stroke-linecap="round"/>`;
+const TEAR=(x,y,d)=>`<path class="tear" style="animation-delay:${d}s" d="M${x} ${y}q-5 8 0 11q5-3 0-11z" fill="#4a9eff"/>`;
+const WAIL=Y=>BROW(Y,3)+`<path d="M84 131q16-20 32 0z" fill="#242428"/>`+TEAR(78,Y+6,0)+TEAR(122,Y+6,.5)+TEAR(76,Y+6,1)+TEAR(124,Y+6,1.3);
+const SADF={
+ sad:Y=>BROW(Y,0)+`<path d="M88 126q12-9 24 0" stroke="#242428" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+ upset:Y=>BROW(Y,2)+`<path d="M86 129q14-13 28 0" stroke="#242428" stroke-width="5" fill="none" stroke-linecap="round"/>`+TEAR(124,Y+8,0),
+ crying:WAIL,heartbroken:WAIL};
+const RAINC=`<g><g fill="#9aa3b2"><ellipse cx="100" cy="16" rx="34" ry="12"/><ellipse cx="84" cy="10" rx="16" ry="10"/><ellipse cx="114" cy="9" rx="18" ry="10"/></g><path class="rain" d="M84 32v8M100 34v8M116 32v8" stroke="#4a9eff" stroke-width="3" stroke-linecap="round"/></g>`;
+const BHEART=`<g transform="translate(160 62)"><path d="M0 6c-6-6-14 0-8 7l8 8 8-8c6-7-2-13-8-7z" fill="#ff6b81"/><path d="M0 6l-3 6 4 3-2 6" stroke="#fff" stroke-width="2" fill="none"/></g>`;
 function petState(){
  const f=startOf(),td=today();let xp=0;
  if(f)for(let d=f;d<=td;d=addD(d,1)){WHO.forEach(w=>{xp+=ptsDay(w,d)});if(bothSent(d))xp+=TEAM_BONUS}
@@ -574,6 +600,7 @@ function petState(){
  let mood='happy';
  if(f&&bothHit(td))mood='glow';
  else if(f&&wait.length){let miss=0;wait.forEach(w=>{const fw=firstDate(w);[1,2,3].forEach(i=>{const d=addD(td,-i);if(fw&&d>=fw&&val(w,d)==null)miss++})});mood=miss===0?'happy':'hungry'}
+ {const sm=SADM(sadInfo().n);if(sm&&mood!=='glow')mood=sm}
  const lv=lvOf(xp);return{lv,lvA:lvNeed(lv),lvB:lvNeed(lv+1),xp,stage,mood,wait,next:STAGES[stage+1]?.x??null,prev:STAGES[stage].x,hat:challenge(weekDates(0)).done};
 }
 /* shared streak: days both sent; one free miss in any 7 days is used automatically */
@@ -597,7 +624,8 @@ function vHome(){
  let WW={a:0,b:0};for(let i=-26;i<0;i++){const w=weekDates(i),x=ptsOf('a',w),y=ptsOf('b',w);if(x>y)WW.a++;else if(y>x)WW.b++}
  const fed=k=>`<span class="fed ${k}${val(k,td)!=null?' on':''}">${av(k,'s')}<i>${val(k,td)!=null?TICK:'…'}</i></span>`;
  const xpPct=p.next==null?100:Math.round((p.xp-p.prev)/(p.next-p.prev)*100);
- const hint=!p.wait.length?t('Bao is full!'):p.wait.length===2?t('Bao is hungry for steps'):t('Waiting for {a}',{a:nameOf(p.wait[0])});
+ const sdI=sadInfo();
+ const hint=sdI.w?t(sdI.n===1?'{a} missed yesterday':'{a}: no steps for {n} days',{a:nameOf(sdI.w),n:sdI.n}):!p.wait.length?t('Bao is full!'):p.wait.length===2?t('Bao is hungry for steps'):t('Waiting for {a}',{a:nameOf(p.wait[0])});
  const nudge=!simple&&val(oth,td)==null?`<button class="chip" data-act="nudge">${t('Nudge')} ${esc(nameOf(oth))}</button>`:'';
  const mv=val(me,td),mine=`<div class="mine ${me}">${esc(nameOf(me))} ${t('today')}: ${mv==null?`<b>${t('Not sent yet')}</b>`:`<b>${fmt(mv)} ${t('steps')}${state(me,td)==='hit'?' ✓':''}</b>`}</div>`;
  const h2h=simple?'':`<section class="card h2hc"><div class="lbl" style="text-align:center">${t('This week')}</div><div class="h2h">${av('a','s')}${crown==='a'?'<span class="crown">♛</span>':''}<span class="num" style="color:var(--or)">${P.a}</span><span class="vsl">VS</span><span class="num" style="color:var(--bl)">${P.b}</span>${crown==='b'?'<span class="crown">♛</span>':''}${av('b','s')}</div><div class="lbl" style="text-align:center">${t('pts')} · ${t('Weeks won')} ${WW.a}–${WW.b}</div></section>`;
@@ -677,6 +705,7 @@ function petJump(){petAnim('jump');hearts()}
 function say(s,ms=2800){const b=$('#play .say')||$('.petb .say');if(!b)return;b.textContent=s;b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');clearTimeout(say.t);say.t=setTimeout(()=>{b.hidden=true},ms)}
 function petLines(){
  const td=today(),me=viewer()||'a',o=me==='a'?'b':'a',p=petState(),ts=teamStreak(),ch=challenge(weekDates(0)),L=[];
+ {const sl=sadLine(sadInfo());if(sl)L.push(sl)}
  const ms=state(me,td);L.push(ms==='hit'?t('You hit your goal! So proud 💛'):ms==='sub'?t('Thanks for the steps! Yum 😋'):t('Feed me your steps! 👟'));
  if(val(o,td)!=null)L.push(t('{a} walked {n} steps today!',{a:nameOf(o),n:fmt(val(o,td))}));
  if(bothSent(td))L.push(t('Teamwork bonus! +{n} XP today 🤝',{n:TEAM_BONUS}));
@@ -710,7 +739,7 @@ const LN={
  cap:[['So fun! Walk to earn more points today','玩够啦！去走路赚更多积分吧'],['Play points full for today. Steps give more!','今天玩耍积分满了，走路得分更多！']],
  hungry:[["Feed me steps and I'll play all day!",'给我步数，我就能玩一整天！']]
 };
-const MOOD2={glow:'Over the moon',happy:'Happy',hungry:'Hungry',wow:'Excited',eat:'Munching',sleepy:'Sleepy',dizzy:'Dizzy',love:'Loved'};
+const MOOD2={glow:'Over the moon',happy:'Happy',hungry:'Hungry',sad:'Sad',upset:'Upset',crying:'Crying',heartbroken:'Heartbroken',wow:'Excited',eat:'Munching',sleepy:'Sleepy',dizzy:'Dizzy',love:'Loved'};
 const GN=['Bare','Sprouting','Growing','Blooming','In full bloom'];
 const PL={x:0,mood:null,li:{},fly:false,mt:0,it:0,raf:0};
 const pick=k=>{const a=LN[k],i=PL.li[k]=((PL.li[k]??Math.floor(Math.random()*a.length))+1)%a.length;return a[i][lang==='zh'?1:0]};
@@ -734,7 +763,7 @@ function openPlay(){
  {const tb=el.querySelector('.pl-top'),sy=el.querySelector('.say');if(tb&&sy)sy.style.top=(tb.offsetTop+tb.offsetHeight+14)+'px'}
  if(viewer()==='b')el.classList.add('big');PL.cap=0;
  PL.mood=null;PL.fly=false;PL.x=-1;plCenter();plDraw();plIdle();
- setTimeout(()=>say(viewer()==='b'?t('Tap a toy to throw it!'):pick('hello')),400);
+ {const sl0=sadLine(sadInfo());setTimeout(()=>say(sl0||(viewer()==='b'?t('Tap a toy to throw it!'):pick('hello')),sl0?4500:2800),400)}
 }
 function closePlay(){cancelAnimationFrame(PL.raf);clearTimeout(PL.mt);clearTimeout(PL.it);TD=null;$('#play')?.remove();document.body.style.overflow=st.sheet?'hidden':''}
 const pw=()=>$('#play .pbody')?.offsetWidth||180;
@@ -749,7 +778,7 @@ function plPoke(){
  const now=Date.now();PET.taps=now-PET.tt<600?PET.taps+1:1;PET.tt=now;
  if(PET.taps>=5){PET.taps=0;setMood('dizzy',2400);petAnim('spin');say(pick('dizzy'));return}
  const r=Math.random();setMood(r<.4?'glow':r<.7?'happy':'wow',1800);const an=['jump','squish','wiggle'];if(petState().lv>=4)an.push('dance','dance');petAnim(an[Math.floor(Math.random()*an.length)]);hearts();
- say(petState().mood==='hungry'&&r<.35?pick('hungry'):pick('poke'));
+ {const sl=sadLine(sadInfo());say(sl&&r<.5?sl:petState().mood==='hungry'&&r<.35?pick('hungry'):pick('poke'),sl?4000:2800)}
 }
 let TD=null;
 function mkToy(e,x,y){const s=document.createElement('span');s.className='thrown';s.textContent=e;$('#play').appendChild(s);s.style.transform=`translate(${x-22}px,${y-22}px)`;return s}
@@ -868,6 +897,7 @@ function render(){
  if(!setup&&mode!=='loading'&&!isDemo&&!viewer()&&!st.sheet){st.sheet='whoami'}
  renderSheet();
  if(!setup&&mode!=='loading')surprises();
+ if(!PET.hi&&$('.petb')&&sadLine(sadInfo())){PET.hi=true;const sl=sadLine(sadInfo());setTimeout(()=>{if(!$('#play'))say(sl,5500)},700)}
  if(!PET.hi&&$('.petb')){PET.hi=true;const n=+store.get('sr-pethint')||0;setTimeout(()=>{if(!$('#play'))say(greet(),2600)},700);if(n<3){store.set('sr-pethint',String(n+1));setTimeout(()=>{if(!$('#play'))say(t('Tap me to play!'),3200)},3500)}}
 }
 function renderSheet(){
@@ -998,7 +1028,8 @@ document.addEventListener('pointermove',e=>{
 /* idle life: glance around, little bounce, sometimes a word */
 setInterval(()=>{
  const el=$('.petb .pet');if(document.hidden||st.sheet||!el||$('#play')||PET.drag||Date.now()-PET.act<6000)return;
- const r=Math.random();
+ const r=Math.random(),sl=sadLine(sadInfo());
+ if(sl&&r<.45){say(sl,4500);return}
  if(r<.4){el.style.setProperty('--lx',(r<.2?-5:5)+'px');el.style.setProperty('--ly','0px');setTimeout(()=>el.style.setProperty('--lx','0px'),1300)}
  else if(r<.7)petAnim('squish');
  else if(r<.85)say(petLines()[0]);
